@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:padding="10dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical">
+
+    <!-- TEKST -->
+    <TextView
+        android:id="@+id/reminderText"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"/>
+
+    <!-- EDIT -->
+    <ImageView
+        android:id="@+id/editBtn"
+        android:src="@android:drawable/ic_menu_edit"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:padding="4dp"/>
+
+    <!-- DELETE -->
+    <ImageView
+        android:id="@+id/deleteBtn"
+        android:src="@android:drawable/ic_menu_delete"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:padding="4dp"/>
+
+</LinearLayout>
