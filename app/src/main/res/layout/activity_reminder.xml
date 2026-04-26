@@ -5,34 +5,67 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- DATE PICKER (ostaje gore) -->
     <DatePicker
         android:id="@+id/datePicker"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"/>
 
-    <Spinner
-    android:id="@+id/fieldSpinner"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"/>
-
-    <EditText
-        android:id="@+id/reminderInput"
-        android:hint="Šta treba uraditi?"
+    <!-- SPINNER (isti položaj, bolji izgled) -->
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:boxBackgroundMode="outline"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp">
 
-    <Button
+        <Spinner
+            android:id="@+id/fieldSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- INPUT (isti položaj, samo lijep) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:boxBackgroundMode="outline"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusBottomEnd="12dp">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/reminderInput"
+            android:hint="Šta treba uraditi?"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:padding="10dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- BUTTON (isti položaj, moderniji) -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/addReminderButton"
         android:text="Dodaj podsjetnik"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        app:cornerRadius="12dp"/>
 
+    <!-- LISTA -->
     <ListView
         android:id="@+id/reminderList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"/>
 
+    <!-- NAVIGACIJA -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
