@@ -2,27 +2,27 @@
 
     <item
         android:id="@+id/nav_home"
-        android:title="Home"
-        android:icon="@android:drawable/ic_menu_view"/>
+        android:title="Parcele"
+        android:icon="@drawable/ic_eco" />
 
     <item
         android:id="@+id/nav_work"
         android:title="Radovi"
-        android:icon="@android:drawable/ic_menu_edit"/>
+        android:icon="@drawable/ic_work" />
 
     <item
         android:id="@+id/nav_reminder"
         android:title="Podsjetnici"
-        android:icon="@android:drawable/ic_menu_today"/>
+        android:icon="@drawable/ic_notifications" />
 
     <item
         android:id="@+id/nav_calc"
         android:title="Kalkulator"
-        android:icon="@android:drawable/ic_menu_manage"/>
+        android:icon="@drawable/ic_calculate" />
 
     <item
         android:id="@+id/nav_weather"
         android:title="Vrijeme"
-        android:icon="@android:drawable/ic_menu_compass"/>
+        android:icon="@drawable/ic_cloud" />
 
 </menu>

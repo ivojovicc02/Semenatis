@@ -3,10 +3,12 @@ package ba.sum.fpmoz.semenatis
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.*
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import java.text.SimpleDateFormat
@@ -16,8 +18,10 @@ class ReminderActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
     private lateinit var reminderList: ListView
-    private lateinit var fieldSpinner: Spinner
+    private lateinit var fieldSpinner: MaterialAutoCompleteTextView
     private lateinit var input: EditText
+    private lateinit var addBtn: MaterialButton
+    private lateinit var emptyReminders: TextView
 
     private val reminders = mutableListOf<String>()
     private val reminderIds = mutableListOf<String>()
@@ -28,6 +32,8 @@ class ReminderActivity : AppCompatActivity() {
     private var selectedDate = ""
 
     private var editingReminderId: String? = null
+
+    private var selectedFieldIndex = -1
 
     inner class ReminderAdapter : BaseAdapter() {
 
@@ -46,7 +52,8 @@ class ReminderActivity : AppCompatActivity() {
             text.text = reminders[position]
 
             val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return view
-            val fieldId = fieldIds[fieldSpinner.selectedItemPosition]
+            if (selectedFieldIndex !in fieldIds.indices) return view
+            val fieldId = fieldIds[selectedFieldIndex]
             val reminderId = reminderIds[position]
 
             // 🗑 DELETE
@@ -67,7 +74,10 @@ class ReminderActivity : AppCompatActivity() {
             // ✏️ EDIT
             editBtn.setOnClickListener {
                 input.setText(reminders[position])
+                input.setSelection(input.text.length)
+                input.requestFocus()
                 editingReminderId = reminderId
+                addBtn.setText(R.string.action_save_changes)
             }
 
             return view
@@ -87,16 +97,16 @@ class ReminderActivity : AppCompatActivity() {
 
         db = FirebaseFirestore.getInstance()
 
-        val datePicker = findViewById<DatePicker>(R.id.datePicker)
+        val dateInput = findViewById<EditText>(R.id.reminderDate)
         input = findViewById(R.id.reminderInput)
-        val addBtn = findViewById<Button>(R.id.addReminderButton)
+        addBtn = findViewById(R.id.addReminderButton)
+        emptyReminders = findViewById(R.id.emptyReminders)
 
         reminderList = findViewById(R.id.reminderList)
         fieldSpinner = findViewById(R.id.fieldSpinner)
 
-        val format = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-        val calendar = Calendar.getInstance()
-        selectedDate = format.format(calendar.time)
+        selectedDate = Ui.todayStored()
+        dateInput.setText(Ui.toDisplay(selectedDate))
 
         val userId = FirebaseAuth.getInstance().currentUser?.uid
 
@@ -116,19 +126,23 @@ class ReminderActivity : AppCompatActivity() {
                         fieldIds.add(doc.id)
                     }
 
-                    fieldSpinner.adapter = ArrayAdapter(
-                        this,
-                        android.R.layout.simple_spinner_item,
-                        fieldNames
-                    )
+                    // 🔄 promjena parcele
+                    fieldSpinner.setupFieldDropdown(fieldNames) { position ->
+                        selectedFieldIndex = position
+                        loadReminders()
+                    }
+
+                    if (fieldIds.isEmpty()) showReminders()
                 }
         }
 
         // 📅 promjena datuma
-        datePicker.setOnDateChangedListener { _, year, month, day ->
-            calendar.set(year, month, day)
-            selectedDate = format.format(calendar.time)
-            loadReminders()
+        dateInput.setOnClickListener {
+            pickDate(selectedDate) { picked ->
+                selectedDate = picked
+                dateInput.setText(Ui.toDisplay(picked))
+                loadReminders()
+            }
         }
 
         // ➕ ADD / ✏️ UPDATE
@@ -152,7 +166,12 @@ class ReminderActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val fieldId = fieldIds[fieldSpinner.selectedItemPosition]
+            if (selectedFieldIndex !in fieldIds.indices) {
+                Toast.makeText(this, "Odaberi parcelu", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val fieldId = fieldIds[selectedFieldIndex]
 
             val reminder = hashMapOf(
                 "date" to selectedDate,
@@ -172,6 +191,7 @@ class ReminderActivity : AppCompatActivity() {
                     .addOnSuccessListener {
                         Toast.makeText(this, "Ažurirano", Toast.LENGTH_SHORT).show()
                         editingReminderId = null
+                        addBtn.setText(R.string.action_add_reminder)
                         input.text.clear()
                         loadReminders()
                     }
@@ -218,32 +238,8 @@ class ReminderActivity : AppCompatActivity() {
             }
         }
 
-        // 🔄 promjena parcele
-        fieldSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>, view: android.view.View?, position: Int, id: Long) {
-                loadReminders()
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>) {}
-        }
-
         // 🔻 navigation
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-
-        bottomNav.selectedItemId = R.id.nav_reminder
-
-        bottomNav.setOnItemSelectedListener {
-
-            when (it.itemId) {
-                R.id.nav_home -> startActivity(Intent(this, HomeActivity::class.java))
-                R.id.nav_work -> startActivity(Intent(this, WorkActivity::class.java))
-                R.id.nav_reminder -> {}
-                R.id.nav_calc -> {startActivity(Intent(this, CalculatorActivity::class.java))}
-                R.id.nav_weather -> {startActivity(Intent(this, WeatherActivity::class.java))}
-            }
-
-            true
-        }
+        setupBottomNav(R.id.nav_reminder)
 
         loadReminders()
     }
@@ -251,9 +247,9 @@ class ReminderActivity : AppCompatActivity() {
     private fun loadReminders() {
 
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        if (fieldIds.isEmpty()) return
+        if (selectedFieldIndex !in fieldIds.indices) return
 
-        val fieldId = fieldIds[fieldSpinner.selectedItemPosition]
+        val fieldId = fieldIds[selectedFieldIndex]
 
         db.collection("users")
             .document(userId)
@@ -272,8 +268,13 @@ class ReminderActivity : AppCompatActivity() {
                     reminderIds.add(doc.id)
                 }
 
-                reminderList.adapter = ReminderAdapter()
+                showReminders()
             }
+    }
+
+    private fun showReminders() {
+        reminderList.adapter = ReminderAdapter()
+        emptyReminders.visibility = if (reminders.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun scheduleNotification(text: String, calendar: Calendar) {

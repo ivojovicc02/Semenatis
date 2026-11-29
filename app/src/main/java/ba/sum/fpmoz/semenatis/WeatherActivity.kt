@@ -1,10 +1,11 @@
 package ba.sum.fpmoz.semenatis
 
-import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.card.MaterialCardView
 import okhttp3.*
 import org.json.JSONObject
 import java.io.IOException
@@ -22,17 +23,28 @@ class WeatherActivity : AppCompatActivity() {
         val cityInput = findViewById<EditText>(R.id.cityInput)
         val button = findViewById<Button>(R.id.getWeatherBtn)
         val result = findViewById<TextView>(R.id.weatherResult)
+        val weatherCard = findViewById<MaterialCardView>(R.id.weatherCard)
+        val weatherCity = findViewById<TextView>(R.id.weatherCity)
+        val weatherTemp = findViewById<TextView>(R.id.weatherTemp)
+
+        // "Traži" na tastaturi radi isto što i dugme
+        cityInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                button.performClick()
+                true
+            } else false
+        }
 
         button.setOnClickListener {
 
-            val city = cityInput.text.toString()
+            val city = cityInput.text.toString().trim()
 
             if (city.isEmpty()) {
                 Toast.makeText(this, "Unesi grad", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val url = "https://api.openweathermap.org/data/2.5/weather?q=$city&units=metric&appid=$API_KEY"
+            val url = "https://api.openweathermap.org/data/2.5/weather?q=$city&units=metric&lang=hr&appid=$API_KEY"
 
             val request = Request.Builder().url(url).build()
 
@@ -40,49 +52,68 @@ class WeatherActivity : AppCompatActivity() {
 
                 override fun onFailure(call: Call, e: IOException) {
                     runOnUiThread {
-                        result.text = "Greška pri dohvaćanju"
+                        weatherCity.text = city
+                        weatherTemp.text = "—"
+                        result.text = "Greška pri dohvaćanju. Provjeri internet vezu."
+                        weatherCard.visibility = View.VISIBLE
                     }
                 }
 
                 override fun onResponse(call: Call, response: Response) {
 
                     val body = response.body?.string()
-                    val json = JSONObject(body!!)
 
-                    val temp = json.getJSONObject("main").getDouble("temp")
-                    val desc = json.getJSONArray("weather")
-                        .getJSONObject(0)
-                        .getString("description")
+                    if (!response.isSuccessful || body == null) {
 
-                    val wind = json.getJSONObject("wind").getDouble("speed")
+                        runOnUiThread {
+                            Toast.makeText(
+                                this@WeatherActivity,
+                                "Pogrešan unos grada",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
 
-                    runOnUiThread {
-                        result.text = """
-                            🌡 Temperatura: $temp °C
-                            ☁️ Vrijeme: $desc
-                            💨 Vjetar: $wind m/s
-                        """.trimIndent()
+                        return
+                    }
+
+                    try {
+
+                        val json = JSONObject(body)
+
+                        val temp = json.getJSONObject("main")
+                            .getDouble("temp")
+
+                        val desc = json.getJSONArray("weather")
+                            .getJSONObject(0)
+                            .getString("description")
+
+                        val wind = json.getJSONObject("wind")
+                            .getDouble("speed")
+
+                        val name = json.optString("name", city)
+
+                        runOnUiThread {
+                            weatherCity.text = name
+                            weatherTemp.text = "${Math.round(temp)} °C"
+                            result.text = "${desc.replaceFirstChar { it.uppercase() }}\nVjetar: $wind m/s"
+                            weatherCard.visibility = View.VISIBLE
+                        }
+
+                    } catch (e: Exception) {
+
+                        runOnUiThread {
+                            Toast.makeText(
+                                this@WeatherActivity,
+                                "Pogrešan input",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
                 }
             })
         }
 
         // 🔻 NAVIGATION
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-
-        bottomNav.selectedItemId = R.id.nav_weather
-
-        bottomNav.setOnItemSelectedListener {
-
-            when (it.itemId) {
-                R.id.nav_home -> startActivity(Intent(this, HomeActivity::class.java))
-                R.id.nav_work -> startActivity(Intent(this, WorkActivity::class.java))
-                R.id.nav_reminder -> startActivity(Intent(this, ReminderActivity::class.java))
-                R.id.nav_calc -> startActivity(Intent(this, CalculatorActivity::class.java))
-                R.id.nav_weather -> {}
-            }
-
-            true
-        }
+        setupBottomNav(R.id.nav_weather)
     }
 }

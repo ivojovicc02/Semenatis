@@ -2,4 +2,62 @@
     <string name="app_name">Semenatis</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Evidencija parcela, radova i podsjetnika na jednom mjestu</string>
+    <string name="login_title">Prijava</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Lozinka</string>
+    <string name="action_login">Prijavi se</string>
+    <string name="action_register">Kreiraj račun</string>
+
+    <!-- Naslovi ekrana -->
+    <string name="title_fields">Moje parcele</string>
+    <string name="title_work">Evidencija radova</string>
+    <string name="title_reminders">Podsjetnici</string>
+    <string name="title_calculator">Kalkulator isplativosti</string>
+    <string name="title_weather">Vremenska prognoza</string>
+
+    <!-- Sekcije -->
+    <string name="section_new_field">Nova parcela</string>
+    <string name="section_my_fields">Parcele</string>
+    <string name="section_new_work">Novi rad</string>
+    <string name="section_work_list">Evidentirani radovi</string>
+    <string name="section_new_reminder">Novi podsjetnik</string>
+    <string name="section_reminder_list">Zakazano</string>
+    <string name="section_calc">Izračun dobiti</string>
+    <string name="section_calc_sub">Unesi troškove i očekivani prinos za odabranu parcelu</string>
+
+    <!-- Polja -->
+    <string name="hint_field_name">Naziv parcele</string>
+    <string name="hint_crop">Kultura</string>
+    <string name="hint_size">Veličina</string>
+    <string name="hint_field">Parcela</string>
+    <string name="hint_work_type">Tip rada</string>
+    <string name="hint_date">Datum</string>
+    <string name="hint_note">Opis</string>
+    <string name="hint_reminder">Šta treba uraditi?</string>
+    <string name="hint_cost">Ukupni trošak</string>
+    <string name="hint_yield">Prinos</string>
+    <string name="hint_price">Cijena</string>
+    <string name="hint_city">Grad</string>
+
+    <!-- Akcije -->
+    <string name="action_add_field">Dodaj parcelu</string>
+    <string name="action_add_work">Dodaj rad</string>
+    <string name="action_add_reminder">Dodaj podsjetnik</string>
+    <string name="action_calculate">Izračunaj</string>
+    <string name="action_weather">Provjeri vrijeme</string>
+    <string name="action_edit">Uredi</string>
+    <string name="action_delete">Obriši</string>
+    <string name="pick_date">Odaberi datum</string>
+
+    <string name="label_result">Rezultat</string>
+    <string name="label_profit">Zarada</string>
+    <string name="action_save_changes">Spremi izmjene</string>
+
+    <!-- Prazna stanja -->
+    <string name="empty_fields">Još nema parcela. Dodaj prvu iznad.</string>
+    <string name="empty_works">Nema evidentiranih radova za ovu parcelu.</string>
+    <string name="empty_reminders">Nema podsjetnika za odabrani datum.</string>
 </resources>

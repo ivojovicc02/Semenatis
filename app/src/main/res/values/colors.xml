@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Stare boje (ostavljene radi kompatibilnosti s postojećim kodom) -->
     <color name="green_500">#4CAF50</color>
     <color name="green_700">#388E3C</color>
     <color name="green_200">#A5D6A7</color>
@@ -7,4 +8,66 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Material 3 paleta: svijetla tema -->
+    <color name="md_light_primary">#2F6A2E</color>
+    <color name="md_light_onPrimary">#FFFFFF</color>
+    <color name="md_light_primaryContainer">#B6F2A8</color>
+    <color name="md_light_onPrimaryContainer">#002203</color>
+    <color name="md_light_secondary">#53634E</color>
+    <color name="md_light_onSecondary">#FFFFFF</color>
+    <color name="md_light_secondaryContainer">#D6E8CD</color>
+    <color name="md_light_onSecondaryContainer">#111F0F</color>
+    <color name="md_light_tertiary">#7A5900</color>
+    <color name="md_light_onTertiary">#FFFFFF</color>
+    <color name="md_light_tertiaryContainer">#FFDEA3</color>
+    <color name="md_light_onTertiaryContainer">#261900</color>
+    <color name="md_light_error">#BA1A1A</color>
+    <color name="md_light_onError">#FFFFFF</color>
+    <color name="md_light_errorContainer">#FFDAD6</color>
+    <color name="md_light_onErrorContainer">#410002</color>
+    <color name="md_light_background">#F7FBF1</color>
+    <color name="md_light_onBackground">#191D17</color>
+    <color name="md_light_surface">#F7FBF1</color>
+    <color name="md_light_onSurface">#191D17</color>
+    <color name="md_light_surfaceVariant">#DEE5D8</color>
+    <color name="md_light_onSurfaceVariant">#424940</color>
+    <color name="md_light_outline">#72796F</color>
+    <color name="md_light_outlineVariant">#C2C9BD</color>
+    <color name="md_light_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md_light_surfaceContainerLow">#F1F5EB</color>
+    <color name="md_light_surfaceContainer">#EBEFE5</color>
+    <color name="md_light_surfaceContainerHigh">#E6E9E0</color>
+    <color name="md_light_surfaceContainerHighest">#E0E4DA</color>
+
+    <!-- Material 3 paleta: tamna tema -->
+    <color name="md_dark_primary">#9AD68E</color>
+    <color name="md_dark_onPrimary">#003A06</color>
+    <color name="md_dark_primaryContainer">#155218</color>
+    <color name="md_dark_onPrimaryContainer">#B6F2A8</color>
+    <color name="md_dark_secondary">#BACCB2</color>
+    <color name="md_dark_onSecondary">#253423</color>
+    <color name="md_dark_secondaryContainer">#3C4B38</color>
+    <color name="md_dark_onSecondaryContainer">#D6E8CD</color>
+    <color name="md_dark_tertiary">#F6BE48</color>
+    <color name="md_dark_onTertiary">#402D00</color>
+    <color name="md_dark_tertiaryContainer">#5C4200</color>
+    <color name="md_dark_onTertiaryContainer">#FFDEA3</color>
+    <color name="md_dark_error">#FFB4AB</color>
+    <color name="md_dark_onError">#690005</color>
+    <color name="md_dark_errorContainer">#93000A</color>
+    <color name="md_dark_onErrorContainer">#FFDAD6</color>
+    <color name="md_dark_background">#11140F</color>
+    <color name="md_dark_onBackground">#E1E4DA</color>
+    <color name="md_dark_surface">#11140F</color>
+    <color name="md_dark_onSurface">#E1E4DA</color>
+    <color name="md_dark_surfaceVariant">#424940</color>
+    <color name="md_dark_onSurfaceVariant">#C2C9BD</color>
+    <color name="md_dark_outline">#8C9388</color>
+    <color name="md_dark_outlineVariant">#424940</color>
+    <color name="md_dark_surfaceContainerLowest">#0C0F0A</color>
+    <color name="md_dark_surfaceContainerLow">#191D17</color>
+    <color name="md_dark_surfaceContainer">#1D211B</color>
+    <color name="md_dark_surfaceContainerHigh">#272B25</color>
+    <color name="md_dark_surfaceContainerHighest">#323630</color>
 </resources>

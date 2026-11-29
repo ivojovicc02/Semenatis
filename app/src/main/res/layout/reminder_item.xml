@@ -1,32 +1,55 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:padding="10dp"
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Semenatis.Card.Outlined"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:gravity="center_vertical">
+    android:layout_height="wrap_content">
 
-    <!-- TEKST -->
-    <TextView
-        android:id="@+id/reminderText"
-        android:layout_width="0dp"
-        android:layout_weight="1"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="16sp"/>
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingVertical="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
 
-    <!-- EDIT -->
-    <ImageView
-        android:id="@+id/editBtn"
-        android:src="@android:drawable/ic_menu_edit"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:padding="4dp"/>
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_circle"
+            android:importantForAccessibility="no"
+            android:padding="8dp"
+            android:src="@drawable/ic_notifications"
+            android:tint="?attr/colorOnPrimaryContainer" />
 
-    <!-- DELETE -->
-    <ImageView
-        android:id="@+id/deleteBtn"
-        android:src="@android:drawable/ic_menu_delete"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:padding="4dp"/>
+        <TextView
+            android:id="@+id/reminderText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurface" />
 
-</LinearLayout>
+        <ImageButton
+            android:id="@+id/editBtn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_edit"
+            android:focusable="false"
+            android:src="@drawable/ic_edit"
+            android:tint="?attr/colorOnSurfaceVariant" />
+
+        <ImageButton
+            android:id="@+id/deleteBtn"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_delete"
+            android:focusable="false"
+            android:src="@drawable/ic_delete"
+            android:tint="?attr/colorError" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

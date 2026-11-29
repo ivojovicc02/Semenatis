@@ -1,24 +1,27 @@
 package ba.sum.fpmoz.semenatis
 
-import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class CalculatorActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
-    private lateinit var fieldSpinner: Spinner
+    private lateinit var fieldSpinner: MaterialAutoCompleteTextView
 
     private val fieldNames = mutableListOf<String>()
     private val fieldIds = mutableListOf<String>()
 
+    private var selectedFieldIndex = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        supportActionBar?.hide()
         setContentView(R.layout.activity_calculator)
 
         db = FirebaseFirestore.getInstance()
@@ -29,7 +32,9 @@ class CalculatorActivity : AppCompatActivity() {
         val yieldInput = findViewById<EditText>(R.id.yieldInput)
         val priceInput = findViewById<EditText>(R.id.priceInput)
         val calcBtn = findViewById<Button>(R.id.calcButton)
+        val resultCard = findViewById<MaterialCardView>(R.id.resultCard)
         val resultText = findViewById<TextView>(R.id.resultText)
+        val resultDetails = findViewById<TextView>(R.id.resultDetails)
 
         val userId = FirebaseAuth.getInstance().currentUser?.uid
 
@@ -49,11 +54,9 @@ class CalculatorActivity : AppCompatActivity() {
                         fieldIds.add(doc.id)
                     }
 
-                    fieldSpinner.adapter = ArrayAdapter(
-                        this,
-                        android.R.layout.simple_spinner_item,
-                        fieldNames
-                    )
+                    fieldSpinner.setupFieldDropdown(fieldNames) { position ->
+                        selectedFieldIndex = position
+                    }
                 }
         }
 
@@ -67,15 +70,21 @@ class CalculatorActivity : AppCompatActivity() {
             val income = yield * price
             val profit = income - cost
 
-            resultText.text = """
-                Prihod: $income €
-                Trošak: $cost €
-                Zarada: $profit €
-            """.trimIndent()
+            // 📊 PRIKAZ: zarada istaknuta, gubitak u boji greške
+            resultText.text = "${profit.money()} €"
+            resultText.setTextColor(
+                MaterialColors.getColor(
+                    resultText,
+                    if (profit < 0) com.google.android.material.R.attr.colorError
+                    else com.google.android.material.R.attr.colorOnPrimaryContainer
+                )
+            )
+            resultDetails.text = "Prihod: ${income.money()} €\nTrošak: ${cost.money()} €"
+            resultCard.visibility = View.VISIBLE
 
             // 🔥 SPREMI U FIRESTORE
-            val index = fieldSpinner.selectedItemPosition
-            if (userId != null && index >= 0) {
+            val index = selectedFieldIndex
+            if (userId != null && index >= 0 && index < fieldIds.size) {
 
                 val fieldId = fieldIds[index]
 
@@ -97,21 +106,6 @@ class CalculatorActivity : AppCompatActivity() {
         }
 
         // 🔻 NAVIGATION
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
-
-        bottomNav.selectedItemId = R.id.nav_calc
-
-        bottomNav.setOnItemSelectedListener {
-
-            when (it.itemId) {
-                R.id.nav_home -> startActivity(Intent(this, HomeActivity::class.java))
-                R.id.nav_work -> startActivity(Intent(this, WorkActivity::class.java))
-                R.id.nav_reminder -> startActivity(Intent(this, ReminderActivity::class.java))
-                R.id.nav_calc -> {}
-                R.id.nav_weather -> startActivity(Intent(this, WeatherActivity::class.java))
-            }
-
-            true
-        }
+        setupBottomNav(R.id.nav_calc)
     }
 }
